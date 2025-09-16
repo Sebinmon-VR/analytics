@@ -1,0 +1,32 @@
+      {% if analytics %}
+            <h2>Analytics for {{ request.form.get('user') }}</h2>
+            <ul>
+                {% for key, value in analytics.items() %}
+                    <li><strong>{{ key }}:</strong> {{ value }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+
+        {% if submitted_tasks %}
+            <h2>Submitted Tasks</h2>
+            <ul>
+                {% for task in submitted_tasks %}
+                    <li>{{ task }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if not_submitted_tasks %}
+            <h2>Not Submitted Tasks</h2>
+            <ul>
+                {% for task in not_submitted_tasks %}
+                    <li>{{ task }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </h2>
+
+    <a href="/">Back to User Selection</a>
+</body>
+
